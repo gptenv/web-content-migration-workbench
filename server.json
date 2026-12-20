@@ -3,7 +3,7 @@
   "name": "io.github.gptenv/web-content-migration-workbench",
   "title": "Web Content Migration Workbench",
   "description": "Extract web content, map redirects and review migration links.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repository": {
     "url": "https://github.com/gptenv/web-content-migration-workbench",
     "source": "github"

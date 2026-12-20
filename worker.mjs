@@ -31,7 +31,7 @@ function mcp(m,origin){
  if(!m||m.jsonrpc!=='2.0'||typeof m.method!=='string')return json({jsonrpc:'2.0',id:m?.id??null,error:{code:-32600,message:'Invalid request'}});
  if(m.id===undefined)return new Response(null,{status:202});
  const reply=result=>json({jsonrpc:'2.0',id:m.id,result});
- if(m.method==='initialize')return reply({protocolVersion:'2025-03-26',capabilities:{tools:{}},serverInfo:{name:'web-content-migration-workbench',version:'1.0.0'}});
+ if(m.method==='initialize')return reply({protocolVersion:'2025-03-26',capabilities:{tools:{}},serverInfo:{name:'web-content-migration-workbench',version:'1.0.1'}});
  if(m.method==='ping')return reply({});
  if(m.method==='tools/list')return reply({tools});
  if(m.method==='tools/call')return (async()=>{try{const n=m.params?.name,a=m.params?.arguments??{};let v;if(n==='payment_options')v=options(origin);else if(n==='review_migration'||n==='plan_redirects'){if(a.urls)throw Error('Live scans require paid access');v=await review(a,3)}else if(n==='extract_page')v=extractPage(a);else if(n==='verify_carrier')v=await verifyCarrier(a);else if(n==='export_evidence')v=await exportEvidence(a);else throw Error('Unknown tool');return reply({content:[{type:'text',text:JSON.stringify(v)}]})}catch(e){return reply({isError:true,content:[{type:'text',text:e.message}]})}})();

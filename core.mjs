@@ -93,6 +93,7 @@ export async function pack(input,paid=false,limit=12){
  return {report,zipBase64:bytesToBase64(zipSync(files))};
 }
 export async function exportEvidence(input){
+ if(input?.urls)throw Error('Live scans require paid access');
  const report=await review(input,3);
  return buildVerifiedMediaCapsule({title:'Migration review',format:input.format||'pngspeak',files:[{path:'report.json',dataBase64:bytesToBase64(strToU8(JSON.stringify(report)))}]});
 }
