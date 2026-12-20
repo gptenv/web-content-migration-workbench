@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gptenv/web-content-migration-workbench",
+  "title": "Web Content Migration Workbench",
+  "description": "Extract web content, map redirects and review migration links.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/gptenv/web-content-migration-workbench",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://web-content-migration-workbench.pages.dev/mcp"
+    }
+  ]
+}

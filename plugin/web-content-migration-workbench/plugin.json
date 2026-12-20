@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "web-content-migration-workbench",
+  "version": "1.0.0",
+  "description": "Review web content migrations.",
+  "author": {
+    "name": "gptenv"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/gptenv/web-content-migration-workbench",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Web Content Migration Workbench",
+        "shortDescription": "Review web migrations",
+        "longDescription": "Extract web content and review redirect mappings.",
+        "developerName": "gptenv",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": "Review these pages for a site migration.",
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg"
+      }
+    }
+  }
+}
